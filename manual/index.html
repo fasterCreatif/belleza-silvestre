@@ -105,9 +105,14 @@ footer img{width:46px}
 @media(max-width:720px){.hero{grid-template-columns:1fr 1fr}.hero .c1{grid-column:1/-1}.hero>div{min-height:240px}.two{grid-template-columns:1fr}.check{grid-template-columns:1fr}}
 @media(max-width:600px){.grid3{grid-template-columns:1fr 1fr;gap:12px}.card .pic{height:160px;padding:16px}.sw{grid-template-columns:1fr 1fr}.demo{grid-template-columns:1fr}.demo img{width:80px}.voice{font-size:14px}}
 @media(max-width:420px){.grid3{grid-template-columns:1fr}}
+.go{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;gap:8px;padding:8px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.go a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--fu);color:var(--fu);font:600 15px Montserrat,sans-serif;text-decoration:none}
+.go a:hover,.go a:focus-visible{background:var(--fu);color:#fff;outline:none}
+.go a span{font-size:20px;line-height:1}
 </style>
 </head>
 <body>
+<nav class="go" aria-label="Páginas"><a href="../calendario/"><span aria-hidden="true">←</span> Calendario</a><a href="../"><span aria-hidden="true">⌂</span> Inicio</a></nav>
 
 <header class="band">
   <div class="wrap">
