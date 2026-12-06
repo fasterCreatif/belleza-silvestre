@@ -108,13 +108,15 @@ footer img{width:46px}
 .go{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;gap:8px;padding:8px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
 .go a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--fu);color:var(--fu);font:600 15px Montserrat,sans-serif;text-decoration:none}
 .go a:hover,.go a:focus-visible{background:var(--fu);color:#fff;outline:none}
+.go a+a{margin-left:auto}.go a+a+a{margin-left:0}
+@media(max-width:480px){.go a{padding:0 12px;font-size:14px}}
 .go a span{font-size:20px;line-height:1}
 </style>
 </head>
 <body>
-<nav class="go" aria-label="Páginas"><a href="../calendario/"><span aria-hidden="true">←</span> Calendario</a><a href="../"><span aria-hidden="true">⌂</span> Inicio</a></nav>
+<nav class="go" aria-label="Páginas"><a href="../calendario/"><span aria-hidden="true">←</span> Calendario</a><a href="#inicio"><span aria-hidden="true">↑</span> Secciones</a><a href="../"><span aria-hidden="true">⌂</span> Inicio</a></nav>
 
-<header class="band">
+<header class="band" id="inicio">
   <div class="wrap">
     <h1>Manual de marca Belleza Silvestre</h1>
     <p class="lead">Cosmética capilar natural hecha en Tumaco. Esta guía reúne el logo, los colores, las letras y las reglas para que cada publicación, etiqueta o pieza se reconozca como una sola marca.</p>
