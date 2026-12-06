@@ -67,6 +67,10 @@ header{background:var(--se);color:#fff}
 .note{font-size:14px;border-left:3px solid var(--am);padding-left:10px;color:var(--soft)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .btn{font:600 14px Montserrat,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.on{background:var(--se);border-color:var(--se);color:var(--bg)}
+.ed{background:var(--panel);border:1.5px dashed var(--fu);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.ed input{font:16px Montserrat,sans-serif;min-height:44px;flex:1 1 220px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.ed .foot{margin:8px 0 0}
 .ok{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--se);color:var(--bg);font-weight:700;font-size:14px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -98,6 +102,7 @@ td:first-child{font-weight:700;white-space:nowrap}
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Fichas de cada publicación</h2>
+  <div id="ed"></div>
   <div class="tools" id="tools"></div>
   <div class="cards" id="cards"></div>
 </div></section>
@@ -169,7 +174,12 @@ const MO=["dic","ene"],DN=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],HOL=[8,2
 const date=o=>{const x=new Date(2026,11,o);return{n:x.getDate(),m:x.getMonth()===11?0:1,w:(x.getDay()+6)%7}};
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=s=>esc(s).replace(/___/g,'<span class="blank">___</span>');
-let done={};
+let done={},sha=null,busy=false;
+const REPO="fasterCreatif/belleza-silvestre",FILE="calendario/estado.json",API=`https://api.github.com/repos/${REPO}/contents/${FILE}`;
+const getTok=()=>{try{return localStorage.getItem("bs-tok")||""}catch(e){return ""}};
+let tok=getTok();
+const hdr=()=>Object.assign({Accept:"application/vnd.github+json"},tok?{Authorization:"Bearer "+tok}:{});
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,""))));
 const key=o=>o<=31?`2026-12-${String(o).padStart(2,"0")}`:`2027-01-${String(o-31).padStart(2,"0")}`;
 let fp="all",fn="all";
 const cnt=k=>D.filter(x=>x.p===k).length;
@@ -198,7 +208,7 @@ function cards(){
     <p class="lbl">Qué grabar o diseñar</p><p>${fmt(x.g)}</p>
     <p class="lbl">Texto para publicar</p><div class="copy">${fmt(x.c)}<span class="hash">${H0+HP[x.p]}</span></div>
     ${x.n?`<p class="note">${fmt(x.n)}</p>`:""}
-    <div class="row"><button class="btn" data-cp="${x.d}">Copiar texto</button>${done[x.d]?'<span class="ok">✓ Publicada</span>':""}</div></article>`}).join("")||`<p>No hay publicaciones con ese filtro.</p>`;
+    <div class="row"><button class="btn" data-cp="${x.d}">Copiar texto</button>${tok?`<button class="btn${done[x.d]?" on":""}" data-tg="${x.d}" aria-pressed="${!!done[x.d]}">${done[x.d]?"✓ Publicada · quitar":"Marcar publicada"}</button>`:(done[x.d]?'<span class="ok">✓ Publicada</span>':"")}</div></article>`}).join("")||`<p>No hay publicaciones con ese filtro.</p>`;
 }
 const all=()=>{cal();tools();cards()};
 document.addEventListener("click",async e=>{
@@ -209,9 +219,38 @@ document.addEventListener("click",async e=>{
   else if(t.dataset.cp){const x=D.find(y=>y.d==t.dataset.cp);const txt=x.c+"\n\n"+H0+HP[x.p];
     try{await navigator.clipboard.writeText(txt);t.textContent="¡Copiado!"}catch(err){const r=document.createRange();r.selectNodeContents(t.closest(".card").querySelector(".copy"));const s=getSelection();s.removeAllRanges();s.addRange(r);t.textContent="Texto seleccionado: Ctrl+C"}
     setTimeout(()=>t.textContent="Copiar texto",2200)}
+  else if(t.dataset.tg){if(busy)return;const o=+t.dataset.tg;done[o]=!done[o];all();const ok=await save(o);if(!ok){done[o]=!done[o];all()}}
+  else if(t.id==="edSave"){const v=document.getElementById("edTok").value.trim();if(!v)return;msg("Comprobando…");
+    try{const r=await fetch(`https://api.github.com/repos/${REPO}`,{headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+v}});const j=await r.json();
+      if(!r.ok||!j.permissions||!j.permissions.push){msg("Ese código no tiene permiso para guardar en este calendario.");return}
+      tok=v;try{localStorage.setItem("bs-tok",v)}catch(err){}editor();await load();msg("Listo: ya puedes marcar y quitar publicaciones en este dispositivo.")}catch(err){msg("No se pudo comprobar. Revisa la conexión.")}}
+  else if(t.id==="edOut"){tok="";try{localStorage.removeItem("bs-tok")}catch(err){}editor();all()}
 });
-all();
-fetch("estado.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{const p=j.publicadas||[];D.forEach(x=>{done[x.d]=p.includes(key(x.d))});all()}).catch(()=>{});
+function msg(s){const m=document.getElementById("edMsg");if(m)m.textContent=s}
+function editor(){const el=document.getElementById("ed");
+  if(!tok&&location.hash!=="#editar"){el.innerHTML="";return}
+  el.innerHTML=tok?`<div class="ed"><b>Modo edición activo en este dispositivo.</b> <button class="btn" id="edOut">Salir del modo edición</button><p id="edMsg" class="foot"></p></div>`
+  :`<div class="ed"><label for="edTok"><b>Código de acceso para editar</b></label><div class="row"><input id="edTok" type="password" autocomplete="off" placeholder="github_pat_…"><button class="btn on" id="edSave">Guardar</button></div><p id="edMsg" class="foot">Se guarda solo en este dispositivo.</p></div>`}
+async function load(){
+  let j=null;
+  try{const r=await fetch(API+"?ref=main&v="+Date.now(),{headers:hdr(),cache:"no-store"});if(r.ok){const f=await r.json();sha=f.sha;j=JSON.parse(b64d(f.content))}}catch(e){}
+  if(!j){try{j=await (await fetch("estado.json?v="+Date.now(),{cache:"no-store"})).json()}catch(e){}}
+  if(j){const p=j.publicadas||[];D.forEach(x=>{done[x.d]=p.includes(key(x.d))});all()}
+}
+async function save(o,retry){
+  busy=true;msg("Guardando…");
+  try{
+    if(!sha)await load();
+    const p=D.filter(x=>done[x.d]).map(x=>key(x.d));
+    const r=await fetch(API,{method:"PUT",headers:hdr(),body:JSON.stringify({message:(done[o]?"Publicada ":"Quitar publicada ")+key(o),content:b64e(JSON.stringify({publicadas:p},null,2)+"\n"),sha,branch:"main"})});
+    if(r.status===409||r.status===422){if(!retry){const want=done[o];await load();done[o]=want;busy=false;return save(o,true)}}
+    if(!r.ok){msg(r.status===401?"El código venció o no es válido. Sal del modo edición y vuelve a ponerlo.":"No se pudo guardar. Intenta de nuevo.");busy=false;return false}
+    sha=(await r.json()).content.sha;msg("Guardado ✓");busy=false;return true
+  }catch(e){msg("No se pudo guardar. Revisa la conexión.");busy=false;return false}
+}
+window.addEventListener("hashchange",editor);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!busy)load()});
+editor();all();load();
 }
 </script>
 </body>
