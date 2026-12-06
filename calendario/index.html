@@ -90,6 +90,19 @@ td:first-child{font-weight:700;white-space:nowrap}
 .pz img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .pz a.v img{aspect-ratio:9/16}
 .pzh{font-size:13px;color:var(--soft);margin:0}
+.lb{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(6,20,13,.94);color:#fff}
+.lb::backdrop{background:rgba(6,20,13,.94)}
+.lb[open]{display:flex;flex-direction:column}
+.lbt{display:flex;align-items:center;gap:8px;padding:10px max(16px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top))}
+.lbt span{flex:1;font-weight:600;font-size:15px}
+.lbb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:48px;min-height:48px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font:600 15px Montserrat,sans-serif;text-decoration:none;cursor:pointer}
+.lbb.dl{background:#DA0B6F}
+.lbb:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+.lbb svg{width:22px;height:22px}
+.lbm{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 8px max(16px,env(safe-area-inset-bottom))}
+.lbm img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;flex:1 1 auto;min-width:0}
+.lbm .lbb{flex:none}
+@media(max-width:600px){.lbm .lbb{display:none}.lbt .dl b{display:none}}
 </style>
 </head>
 <body>
@@ -144,6 +157,11 @@ td:first-child{font-weight:700;white-space:nowrap}
 </div></section>
 </main>
 
+<dialog class="lb" id="lb" aria-label="Imagen ampliada">
+  <div class="lbt"><button class="lbb" id="lbx" aria-label="Cerrar">✕</button><span id="lbn"></span>
+    <a class="lbb dl" id="lbd" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><b>Descargar</b></a></div>
+  <div class="lbm"><button class="lbb" id="lbp" aria-label="Anterior">‹</button><img id="lbi" alt=""><button class="lbb" id="lbs" aria-label="Siguiente">›</button></div>
+</dialog>
 <script>
 {
 const PIL={R:{n:"Resultados y clientas",t:40},E:{n:"Educación capilar",t:25},P:{n:"Producto e ingredientes",t:20},T:{n:"Laura, pedidos y envíos",t:15}};
@@ -182,7 +200,7 @@ const pid=o=>"d"+String(o).padStart(2,"0");
 const pzHtml=o=>{const n=PZ[o];if(!n)return PZN[o]?`<p class="lbl">Piezas</p><p class="pzh">${esc(PZN[o])}</p>`:"";
   const v=VERT[o];let h=`<p class="lbl">${v?"Portada del reel lista":"Piezas listas para publicar"}</p><div class="pz">`;
   for(let i=1;i<=n;i++){const f=`piezas/${pid(o)}-${i}.png`;h+=`<a class="${v?"v":""}" href="${f}" download="belleza-silvestre-${pid(o)}-${i}.png" target="_blank" rel="noopener" aria-label="Descargar pieza ${i}"><img src="${f}" alt="Pieza ${i}" loading="lazy"></a>`}
-  return h+`</div><p class="pzh">${v?"El video lo graban Laura y las clientas; esta imagen va como portada (1080×1920).":"Toca cada imagen para descargarla, en orden."}${PZN[o]?" "+esc(PZN[o]):""}</p>`};
+  return h+`</div><p class="pzh">${v?"El video lo graban Laura y las clientas; esta imagen va como portada (1080×1920).":"Toca una imagen para verla en grande; arriba está el botón para descargarla."}${PZN[o]?" "+esc(PZN[o]):""}</p>`};
 D.sort((a,b)=>a.d-b.d);
 const MO=["dic","ene"],DN=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],HOL=[8,25,32];
 const date=o=>{const x=new Date(2026,11,o);return{n:x.getDate(),m:x.getMonth()===11?0:1,w:(x.getDay()+6)%7}};
@@ -221,8 +239,21 @@ function cards(){
     <div class="row"><button class="btn" data-cp="${x.d}">Copiar texto</button>${done[x.d]?'<span class="ok">✓ Publicada</span>':""}</div></article>`}).join("")||`<p>No hay publicaciones con ese filtro.</p>`;
 }
 const all=()=>{cal();tools();cards()};
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbd=document.getElementById("lbd"),lbn=document.getElementById("lbn");
+let lbL=[],lbK=0;
+function lbShow(k){lbK=(k+lbL.length)%lbL.length;const a=lbL[lbK];lbi.src=a.getAttribute("href");lbi.alt=a.querySelector("img").alt;lbd.href=a.getAttribute("href");lbd.setAttribute("download",a.getAttribute("download"));lbn.textContent=`${lbK+1} de ${lbL.length}`;
+  document.getElementById("lbp").hidden=document.getElementById("lbs").hidden=lbL.length<2}
+document.addEventListener("click",e=>{const a=e.target.closest(".pz a");if(!a)return;e.preventDefault();
+  lbL=[...a.parentNode.querySelectorAll("a")];lbShow(lbL.indexOf(a));lb.showModal()});
+document.getElementById("lbx").onclick=()=>lb.close();
+document.getElementById("lbp").onclick=()=>lbShow(lbK-1);
+document.getElementById("lbs").onclick=()=>lbShow(lbK+1);
+lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("lbm"))lb.close()});
+lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")lbShow(lbK-1);if(e.key==="ArrowRight")lbShow(lbK+1)});
+let tx=null;lbi.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+lbi.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)lbShow(lbK+(d<0?1:-1));tx=null});
 document.addEventListener("click",async e=>{
-  const t=e.target.closest("button");if(!t)return;
+  const t=e.target.closest("button");if(!t||t.closest("#lb"))return;
   if(t.dataset.p){fp=t.dataset.p;tools();cards()}
   else if(t.dataset.n){fn=t.dataset.n;tools();cards()}
   else if(t.dataset.go){fp="all";fn="all";tools();cards();const c=document.getElementById("d"+t.dataset.go);c.scrollIntoView({behavior:"smooth",block:"start"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")}
