@@ -243,8 +243,12 @@ const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbd=do
 let lbL=[],lbK=0;
 function lbShow(k){lbK=(k+lbL.length)%lbL.length;const a=lbL[lbK];lbi.src=a.getAttribute("href");lbi.alt=a.querySelector("img").alt;lbd.href=a.getAttribute("href");lbd.setAttribute("download",a.getAttribute("download"));lbn.textContent=`${lbK+1} de ${lbL.length}`;
   document.getElementById("lbp").hidden=document.getElementById("lbs").hidden=lbL.length<2}
+let lbY=0,lbA=null;
+const lbBack=()=>{window.scrollTo(0,lbY);if(lbA)lbA.focus({preventScroll:true})};
 document.addEventListener("click",e=>{const a=e.target.closest(".pz a");if(!a)return;e.preventDefault();
-  lbL=[...a.parentNode.querySelectorAll("a")];lbShow(lbL.indexOf(a));lb.showModal()});
+  lbY=window.scrollY;lbA=a;lbL=[...a.parentNode.querySelectorAll("a")];lbShow(lbL.indexOf(a));
+  document.documentElement.style.overflow="hidden";lb.showModal();document.getElementById("lbx").focus({preventScroll:true})});
+lb.addEventListener("close",()=>{document.documentElement.style.overflow="";lbBack();requestAnimationFrame(lbBack);setTimeout(lbBack,60)});
 document.getElementById("lbx").onclick=()=>lb.close();
 document.getElementById("lbp").onclick=()=>lbShow(lbK-1);
 document.getElementById("lbs").onclick=()=>lbShow(lbK+1);
