@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Calendario Belleza Silvestre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF8F0,#0f1f17);--panel:light-dark(#ffffff,#16291f);--ink:light-dark(#0B4D2C,#eef5ea);--soft:light-dark(#4d6b5a,#a9c2b2);--line:light-dark(#e8dccb,#2a4335);
+--fu:light-dark(#DA0B6F,#ff4f9e);--se:light-dark(#0B4D2C,#5fc48d);--ho:light-dark(#6b9416,#a8d24a);--am:light-dark(#c98f00,#F2B705);--blank:light-dark(#fde6f1,#3a1828)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}h3{font-size:20px}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--se);color:#fff}
+:root:not([data-theme=light]) header{background:light-dark(#0B4D2C,#0b3a22)}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,380px);gap:20px 28px;align-items:center}
+.top img{width:72px;height:72px;border-radius:50%;background:#FFF8F0;padding:6px}
+.top p{margin:6px 0 0;color:#d7eadc;max-width:60ch}
+.mix{background:var(--panel);color:var(--ink);border-radius:14px;padding:14px 16px}
+.mix b{display:block;font-size:14px;margin-bottom:8px}
+.bar{display:flex;height:22px;border-radius:11px;overflow:hidden}
+.bar span{display:block}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:10px;font-size:13px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.cal .hd{padding:8px;font-size:13px;font-weight:600;color:var(--soft);border-bottom:1px solid var(--line);text-align:center}
+.day{min-height:108px;padding:8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.day:nth-child(7n+7){border-right:0}
+.day .n{font-size:13px;font-weight:600;color:var(--soft)}
+.day.hol .n::after{content:" · festivo";font-weight:500}
+.wk{grid-column:1/-1;padding:8px 12px;font-weight:700;font-size:14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.wk span{font-weight:500;color:var(--soft)}
+.stk{all:unset;cursor:pointer;display:block;border-radius:8px;padding:6px 8px;font-size:13px;line-height:1.3;color:#fff;font-weight:600}
+.stk:focus-visible{outline:3px solid var(--fu);outline-offset:2px}
+.stk small{display:block;font-weight:500;opacity:.9}
+.stk.done{opacity:.45;text-decoration:line-through}
+.R{background:var(--fu)}.E{background:var(--se)}.P{background:var(--ho)}.T{background:var(--am);color:#1d1a0d!important}
+:root[data-theme=dark] .E,:root:not([data-theme=light]) .E{color:light-dark(#fff,#08210f)}
+.P{color:light-dark(#fff,#132006)!important}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.chip{font:600 14px Montserrat,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--fu);outline-offset:2px}
+.prog{margin-left:auto;font-weight:600;font-size:14px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card.done{opacity:.6}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.tag{border-radius:6px;padding:2px 8px;font-weight:600;color:#fff;white-space:nowrap}
+.pill{border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap;color:var(--soft)}
+.date{font-weight:700;margin-right:4px;white-space:nowrap}
+.card h3{margin-top:2px}
+.lbl{font-size:13px;font-weight:700;color:var(--soft);margin:4px 0 -4px}
+.card p{margin:0}
+.copy{background:var(--bg);border-radius:10px;padding:12px;font-size:15px;white-space:pre-wrap;border:1px solid var(--line)}
+.hash{color:var(--fu);font-size:14px;margin-top:6px;display:block}
+.blank{background:var(--blank);color:var(--fu);border-radius:4px;padding:0 4px;font-weight:700}
+.note{font-size:14px;border-left:3px solid var(--am);padding-left:10px;color:var(--soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.btn{font:600 14px Montserrat,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.ok{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--se);color:var(--bg);font-weight:700;font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.box ul,.box ol{margin:8px 0 0;padding-left:20px}.box li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft)}
+td:first-child{font-weight:700;white-space:nowrap}
+.foot{font-size:14px;color:var(--soft)}
+@media(max-width:900px){.top{grid-template-columns:auto minmax(0,1fr)}.mix{grid-column:1/-1}.grid3{grid-template-columns:1fr}}
+.stk{hyphens:auto;overflow-wrap:anywhere}
+@media(max-width:780px){.day{min-height:64px;padding:5px}.stk{padding:0;width:18px;height:18px;border-radius:50%;font-size:0}.stk small{display:none}.cal .hd{font-size:12px;padding:6px 2px}.prog{margin-left:0;width:100%}.top img{width:56px;height:56px}}
+@media(prefers-reduced-motion:no-preference){.card{transition:opacity .2s}.flash{animation:fl 1.2s}@keyframes fl{0%{box-shadow:0 0 0 4px var(--fu)}100%{box-shadow:0 0 0 0 transparent}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <img src="img/icono.png" alt="Ícono de Belleza Silvestre">
+  <div><h1>Calendario de contenido · 7 dic – 3 ene</h1>
+  <p>20 publicaciones en 4 semanas para Instagram, Facebook y TikTok, con guion y texto listo. Los espacios <span class="blank">___</span> son datos que faltan por confirmar.</p></div>
+  <div class="mix"><b>Mezcla de pilares (meta: 40 · 25 · 20 · 15)</b><div class="bar" id="bar"></div><div class="leg" id="leg"></div></div>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+  <div class="cal" id="cal"></div>
+  <p class="foot">Toca una etiqueta para ir a su ficha. Los reels se suben a las tres redes; carruseles a Instagram y Facebook (y a TikTok en modo fotos, opcional); posts sueltos solo a Instagram y Facebook.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Fichas de cada publicación</h2>
+  <div class="tools" id="tools"></div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band"><div class="wrap grid3">
+  <div class="box"><h3>Historias de cada semana</h3><table><tbody>
+    <tr><td>Lun</td><td>Encuesta: “¿Tu cabello es liso, ondulado, rizado o afro?”</td></tr>
+    <tr><td>Mar</td><td>Caja de preguntas: “Pregúntanos sobre tu cabello”</td></tr>
+    <tr><td>Mié</td><td>Compartir el post del día anterior con sticker “Nuevo post”</td></tr>
+    <tr><td>Jue</td><td>Detrás de cámaras en casa: Laura empacando pedidos o en su estantería (10 s, sin guion)</td></tr>
+    <tr><td>Vie</td><td>Repostear menciones de clientas y guardarlas en la destacada Clientes</td></tr>
+    <tr><td>Sáb</td><td>Plantilla 06 “Cómo pedir” + recordatorio de envíos</td></tr>
+    <tr><td>Dom</td><td>Descanso</td></tr></tbody></table></div>
+  <div class="box"><h3>Grabar reels con clientas reales</h3><ol>
+    <li><b>Permiso primero:</b> pedirle a la clienta que diga en el video o por escrito que acepta salir en las redes. Nada de menores sin su acudiente.</li>
+    <li>Celular en vertical, luz de ventana de frente, fondo limpio.</li>
+    <li>Gancho en los 2 primeros segundos: el cabello o una frase fuerte.</li>
+    <li>7 a 30 segundos. Subtítulos siempre (CapCut o los de Instagram).</li>
+    <li>Fotos de antes y después con la misma luz y sin filtros ni retoque.</li>
+    <li>En TikTok, usar un audio en tendencia de fondo a volumen bajo.</li>
+    <li><b>Laura trabaja sola:</b> que grabe todo en un solo rato a la semana y te mande los clips; tú editas y publicas.</li></ol></div>
+  <div class="box"><h3>Antes de publicar</h3><ul>
+    <li><b>Programar desde la PC:</b> Meta Business Suite para Instagram + Facebook; TikTok Studio para TikTok.</li>
+    <li><b>Horario de prueba:</b> 12:00 m o 7:00 p. m. A las 2 semanas, mirar Estadísticas y quedarse con el mejor.</li>
+    <li><b>Festivos (8 dic, 25 dic y 1 ene):</b> dejar las publicaciones programadas desde el día antes.</li>
+    <li><b>Hashtags:</b> 5 a 8 por publicación, ya incluidos en cada texto.</li>
+    <li><b>Portadas:</b> plantilla 07 para todos los reels, así el perfil se ve ordenado.</li></ul></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap box">
+  <h3>Pendientes por definir</h3>
+  <ol id="ask"></ol>
+</div></section>
+</main>
+
+<script>
+{
+const PIL={R:{n:"Resultados y clientas",t:40},E:{n:"Educación capilar",t:25},P:{n:"Producto e ingredientes",t:20},T:{n:"Laura, pedidos y envíos",t:15}};
+const NET={reel:"IG · FB · TikTok",carrusel:"IG · FB · TikTok fotos",post:"IG · FB"};
+const H0="#BellezaSilvestre #Tumaco #CuidadoCapilar #CabelloNatural";
+const HP={R:" #RizosNaturales #AntesYDespues #HechoEnColombia",E:" #TipsCapilares #RutinaCapilar #RizosNaturales",P:" #IngredientesNaturales #HechoEnColombia #PacificoColombiano",T:" #Emprendedora #HechoEnColombia #ComprasLocales"};
+const W=["Semana 1 · Nueva imagen","Semana 2 · Regala cuidado","Semana 3 · Navidad","Semana 4 · Año nuevo"];
+const WA="WhatsApp 310 557 7003";
+const D=[
+{d:7,p:"T",f:"carrusel",tp:"03 + 04",t:"Estrenamos nueva imagen",g:"5 láminas: portada “Nueva imagen” · logo anterior → logo nuevo · nuestros colores · qué vas a encontrar en las destacadas · invitación a comentar. Es el post de lanzamiento; el diseño se entrega aparte.",c:`Estrenamos imagen 🌿✨\nBelleza Silvestre sigue siendo la misma: cuidado capilar natural, hecho con cariño en Tumaco. Lo que cambia es cómo nos ves: logo nuevo, colores más vivos y un perfil pensado para ti.\nDesliza 👉 y conoce todo lo nuevo.\n¿Qué te parece? Cuéntanos en los comentarios 💚`},
+{d:8,p:"R",f:"reel",tp:"07",t:"La historia de una clienta",g:"0–2 s: la clienta muestra su cabello y dice “Hace ___ meses mi cabello estaba así…” (foto de antes en pantalla). 3–15 s: cuenta qué usa y qué notó. Cierre: logo.",c:`Ella es ___ y esta es su historia con su cabello 💚\nGracias por confiar en Belleza Silvestre y dejarnos contarla.\n¿Quieres empezar tu rutina? Escríbenos al ${WA} 📲`,n:"Solo con su permiso. Lo que ella diga es su experiencia; no agregar resultados que no contó."},
+{d:10,p:"P",f:"post",tp:"01",t:"Kit navideño de chontaduro",g:"Foto del kit dentro de la bolsa nueva, sobre fondo crema con ramas o un moño. Sin personajes de películas. Repetirlo en historias hasta el 17.",c:`🎁 Regala cuidado esta Navidad\nKit Navidad Chontaduro: shampoo, crema de peinar y aceite de chontaduro, en nuestra bolsa nueva.\nPrecio especial de diciembre: $___\nPerfecto para mamá, tu hermana, tu amiga… o para ti 💚\n📦 Envíos nacionales hasta el 17 de diciembre\n🏠 Domicilio gratis en Tumaco todo diciembre\nPídelo al ${WA}`,n:"Es una propuesta: Laura decide qué lleva el kit y su precio especial."},
+{d:15,p:"E",f:"carrusel",tp:"03 + 04",t:"¿Qué tipo de cabello tienes?",g:"6 láminas: portada · liso · ondulado · rizado · afro (cómo reconocer cada uno con una foto real) · “comenta el tuyo”.",c:`¿Liso, ondulado, rizado o afro? 🤔\nConocer tu tipo de cabello es el primer paso para cuidarlo bien. Desliza y descubre cuál es el tuyo 👉\nGuárdalo 📌 y comenta tu tipo: te recomendamos la rutina ideal.`},
+{d:11,p:"R",f:"reel",tp:"07",t:"Lo que nos escriben las clientas",g:"Capturas reales de mensajes de clientas contando cómo les fue, una por escena, con música suave. Al final, Laura sonriendo frente a su estantería.",c:`Estos mensajes son la mejor parte de mi día 🥹💚\nGracias a cada clienta que se toma el tiempo de contarme cómo le va con su cabello.\n¿Ya probaste tu rutina? Cuéntame en los comentarios 👇`,n:"Pedir permiso a cada clienta y tapar nombres, números y fotos de perfil."},
+{d:12,p:"T",f:"post",tp:"05 o 06",t:"Fechas de envío navideño",g:"Plantilla de historia adaptada a 1080×1350: “17 de diciembre” en grande + las formas de recibir. Repetirla como historia todos los días hasta el 17.",c:`📦 ¿Quieres que tu regalo llegue antes de Navidad?\nEnvíos nacionales: pide hasta el 17 de diciembre.\n🏠 En Tumaco: domicilio gratis todo diciembre, o recoge tu pedido en casa de Laura o en el almacén Urban Caps, frente a Intermoda.\nCómo pedir:\n1. Escríbenos al ${WA}\n2. Te asesoramos según tu cabello\n3. Pagas y te lo enviamos 💚`,n:"Confirmar que el domicilio gratis es solo dentro de Tumaco."},
+{d:19,p:"P",f:"reel",tp:"07",t:"Del Pacífico a tu cabello: chontaduro",g:"Chontaduro fresco en la mano → cortado → texto en pantalla “El chontaduro no solo se come…” → los tres productos de la línea en la estantería.",c:`Del Pacífico a tu cabello 🌴\nEl chontaduro es parte de nuestra tierra y de nuestra línea:\n• Shampoo de chontaduro\n• Crema de peinar de chontaduro\n• Aceite de chontaduro\n¿Cuál quieres probar? Escríbenos al ${WA} 👇`,n:"Si se menciona un beneficio, que sea con las palabras de Laura. No prometer curas."},
+{d:14,p:"R",f:"post",tp:"02",t:"Antes y después",g:"Dos fotos reales de la misma clienta, misma luz y ángulo, sin filtros.",c:`El antes y el después de ___ con su rutina Belleza Silvestre ✨\nTiempo de uso: ___ semanas\nProductos: ___\nCada cabello es único; te ayudamos a encontrar tu rutina 💚 ${WA}`},
+{d:17,p:"E",f:"reel",tp:"07",t:"3 errores que dañan tus rizos",g:"Laura a cámara, un error por escena con texto grande: 1) peinar en seco con peinilla fina 2) lavar con agua muy caliente 3) secar frotando con toalla (mejor una camiseta de algodón).",c:`3 errores que están dañando tus rizos 😱\n1️⃣ Peinarlos en seco\n2️⃣ Lavarlos con agua muy caliente\n3️⃣ Secarlos frotando con la toalla\n¿Cuál cometías tú? Cuéntanos 👇 y guarda este video 📌`},
+{d:18,p:"R",f:"reel",tp:"07",t:"Clientas responden",g:"Laura les pide a 3–5 clientas que se graben en su casa respondiendo “¿Qué cambió en tu cabello?”. Una respuesta de 3 s cada una, unidas en CapCut con subtítulos.",c:`Le preguntamos a nuestras clientas: ¿qué cambió en tu cabello? 💬\nSus respuestas nos llenan el corazón 💚\n¿Y tú qué nos dirías?`,n:"Publicar solo respuestas reales, sin guion ni edición que cambie lo que dijeron."},
+{d:21,p:"R",f:"reel",tp:"07",t:"La rutina real de una clienta",g:"La clienta graba en su casa su rutina paso a paso (lavar, hidratar, definir), con el nombre del producto en pantalla en cada paso.",c:`Así cuida ___ su cabello 🚿✨\nPaso a paso:\n1. ___\n2. ___\n3. ___\n¿Quieres tu rutina personalizada? Escríbenos al ${WA} 📲`},
+{d:22,p:"E",f:"carrusel",tp:"03 + 04",t:"Sol, mar y cloro",g:"6 láminas: portada · mojar el cabello con agua dulce antes del mar · aplicar acondicionador sin enjuague o aceite · recogerlo y usar sombrero · enjuagar al salir · hidratación profunda esa semana.",c:`¿Plan de playa en El Morro o Bocagrande? 🏖️\nEl sol, el mar y el cloro resecan el cabello. Desliza y aprende a protegerlo 👉\nGuárdalo para tu próximo paseo 📌`},
+{d:23,p:"P",f:"reel",tp:"07",t:"Hecho a mano en Tumaco",g:"Las manos de Laura preparando, envasando y etiquetando en su casa. Primeros planos, sin mostrar la fórmula. Usar los videos cortos que Laura ya tiene y completar con tomas nuevas.",c:`Hecho a mano en Tumaco 🌿\nCada frasco lo preparo, lo envaso y lo etiqueto yo misma antes de que llegue a tus manos.\nGracias por apoyar a una emprendedora local 💚`},
+{d:24,p:"R",f:"reel",tp:"07",t:"Feliz Navidad de nuestras clientas",g:"Montaje de clips de 2 s: clientas y Laura diciendo “¡Feliz Navidad!” con su cabello suelto. Las clientas lo graban en su casa y lo envían a Laura durante las semanas 2 y 3.",c:`De parte de Laura y de las clientas de Belleza Silvestre: ¡Feliz Navidad! 🎄💚\nGracias por un año lleno de rizos, ondas y cabellos felices.`,n:"Programar para la mañana del 24."},
+{d:26,p:"R",f:"carrusel",tp:"03 + 04",t:"Nuestro 2026 en cabellos",g:"Álbum de 6 a 10 fotos reales de clientas del año (con permiso), una por lámina, con su nombre si ellas quieren.",c:`Nuestro 2026 en cabellos ✨\nEstas son algunas de las clientas que confiaron en Belleza Silvestre este año. Gracias por dejarnos ser parte de tu rutina 💚\n¿Te ves aquí? Etiquétate 👇`},
+{d:28,p:"E",f:"reel",tp:"07",t:"Peinado para el 31 en 5 minutos",g:"Una clienta o Laura hace un peinado fácil para rizos (moño alto o media cola), video acelerado con los pasos en texto.",c:`Peinado fácil para el 31 en 5 minutos ⏱️✨\nPerfecto para recibir el año con tus rizos definidos.\nGuárdalo 📌 y envíaselo a tu amiga que siempre llega tarde 😂`},
+{d:29,p:"P",f:"carrusel",tp:"03 + 04",t:"Romero y coco: ¿para qué sirve cada uno?",g:"6 láminas: portada · romero (cómo se usa tradicionalmente) · productos con romero · coco (cómo se usa tradicionalmente) · productos con coco · “te ayudamos a elegir”.",c:`Romero 🌿 y coco 🥥: ¿cuál es para ti?\nRomero: shampoo, acondicionador, crecimiento capilar, crecimiento botánico, termocapilar en frío de aguacate y romero, y la línea Fuerza Ancestral.\nCoco: shampoo, crema de peinar de coco y miel, termocapilar en frío de coco y miel, y aceite corporal.\nDesliza 👉 y pregúntanos cuál va con tu cabello.`,n:"Usar los nombres exactos de las etiquetas. Evitar promesas como “cura la caída”."},
+{d:30,p:"T",f:"reel",tp:"07",t:"Gracias, 2026",g:"Detrás de cámaras de Laura: su estantería, pedidos empacados, preparando productos, mensajes de clientas. Clips cortos con música suave.",c:`Gracias, 2026 💚\nDetrás de cada pedido estoy yo, desde mi casa en Tumaco, y detrás de mí estás tú. Gracias por un año de crecer juntas y de ver tu cabello feliz.\nNos vemos en 2027 con muchas sorpresas 🌿`},
+{d:32,p:"R",f:"post",tp:"02",t:"Año nuevo, cabello nuevo",g:"Antes y después real de otra clienta (no repetir la del 14 dic).",c:`Año nuevo, cabello nuevo ✨\nAsí empezó ___ y así va hoy con su rutina natural.\n¿Tu propósito para 2027 es cuidar tu cabello? Te acompañamos 📲 ${WA}`,n:"Festivo: dejarlo programado desde el 31."},
+{d:33,p:"E",f:"carrusel",tp:"03 + 04",t:"Rutina básica para empezar el año",g:"6 láminas: portada · lavar · acondicionar · hidratar · sellar y definir · “pregúntanos qué producto va en cada paso”.",c:`Empieza el año con una rutina sencilla 💆🏽‍♀️\n1. Lavar\n2. Acondicionar\n3. Hidratar\n4. Sellar y definir\nDesliza para ver cada paso 👉 y pregúntanos qué producto va en cada uno.`}
+];
+const ASK=["Kit navideño: ¿qué lleva y cuál es el precio especial? Propuesta: shampoo, crema de peinar y aceite de chontaduro en la bolsa nueva. Tiene que estar listo antes del 10 dic","¿El domicilio gratis es solo dentro de Tumaco?","Que mande los videos cortos que ya tiene del proceso","Clientas que acepten salir en videos y fotos de antes y después","¿Le gusta salir a cámara? Algunos reels la muestran a ella","Precios: no se publican en los kits personalizados; solo en el kit navideño"];
+D.sort((a,b)=>a.d-b.d);
+const MO=["dic","ene"],DN=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],HOL=[8,25,32];
+const date=o=>{const x=new Date(2026,11,o);return{n:x.getDate(),m:x.getMonth()===11?0:1,w:(x.getDay()+6)%7}};
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=s=>esc(s).replace(/___/g,'<span class="blank">___</span>');
+let done={};
+const key=o=>o<=31?`2026-12-${String(o).padStart(2,"0")}`:`2027-01-${String(o-31).padStart(2,"0")}`;
+let fp="all",fn="all";
+const cnt=k=>D.filter(x=>x.p===k).length;
+document.getElementById("bar").innerHTML=Object.keys(PIL).map(k=>`<span class="${k}" style="width:${cnt(k)/D.length*100}%" title="${PIL[k].n}"></span>`).join("");
+document.getElementById("leg").innerHTML=Object.keys(PIL).map(k=>`<span><i class="${k}"></i>${PIL[k].n}: ${cnt(k)} (${Math.round(cnt(k)/D.length*100)} %)</span>`).join("");
+document.getElementById("ask").innerHTML=ASK.map(a=>`<li>${esc(a)}</li>`).join("");
+function cal(){
+  let h=DN.map(d=>`<div class="hd">${d}</div>`).join("");
+  for(let w=0;w<4;w++){
+    h+=`<div class="wk">${W[w]}</div>`;
+    for(let i=0;i<7;i++){const o=7+w*7+i,dt=date(o),it=D.find(x=>x.d===o);
+      h+=`<div class="day${HOL.includes(o)?" hol":""}"><span class="n">${dt.n} ${MO[dt.m]}</span>${it?`<button class="stk ${it.p}${done[o]?" done":""}" data-go="${o}" aria-label="${esc(it.t)}">${esc(it.t)}<small>${it.f}</small></button>`:""}</div>`}
+  }
+  document.getElementById("cal").innerHTML=h;
+}
+function tools(){
+  const b=(g,v,l,cur)=>`<button class="chip" data-${g}="${v}" aria-pressed="${cur===v}">${l}</button>`;
+  const n=Object.keys(done).filter(k=>done[k]).length;
+  document.getElementById("tools").innerHTML=b("p","all","Todos los pilares",fp)+Object.keys(PIL).map(k=>b("p",k,PIL[k].n,fp)).join("")+b("n","all","Todas las redes",fn)+b("n","tt","Solo TikTok",fn)+`<span class="prog">${n} de ${D.length} publicadas</span>`;
+}
+function cards(){
+  document.getElementById("cards").innerHTML=D.filter(x=>(fp==="all"||x.p===fp)&&(fn==="all"||x.f!=="post")).map(x=>{const dt=date(x.d);
+    return `<article class="card${done[x.d]?" done":""}" id="d${x.d}">
+    <div class="meta"><span class="date">${DN[dt.w]} ${dt.n} ${MO[dt.m]}</span><span class="tag ${x.p}">${PIL[x.p].n}</span><span class="pill">${x.f[0].toUpperCase()+x.f.slice(1)}</span><span class="pill">${NET[x.f]}</span><span class="pill">Plantilla ${x.tp}</span></div>
+    <h3>${esc(x.t)}</h3>
+    <p class="lbl">Qué grabar o diseñar</p><p>${fmt(x.g)}</p>
+    <p class="lbl">Texto para publicar</p><div class="copy">${fmt(x.c)}<span class="hash">${H0+HP[x.p]}</span></div>
+    ${x.n?`<p class="note">${fmt(x.n)}</p>`:""}
+    <div class="row"><button class="btn" data-cp="${x.d}">Copiar texto</button>${done[x.d]?'<span class="ok">✓ Publicada</span>':""}</div></article>`}).join("")||`<p>No hay publicaciones con ese filtro.</p>`;
+}
+const all=()=>{cal();tools();cards()};
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.p){fp=t.dataset.p;tools();cards()}
+  else if(t.dataset.n){fn=t.dataset.n;tools();cards()}
+  else if(t.dataset.go){fp="all";fn="all";tools();cards();const c=document.getElementById("d"+t.dataset.go);c.scrollIntoView({behavior:"smooth",block:"start"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")}
+  else if(t.dataset.cp){const x=D.find(y=>y.d==t.dataset.cp);const txt=x.c+"\n\n"+H0+HP[x.p];
+    try{await navigator.clipboard.writeText(txt);t.textContent="¡Copiado!"}catch(err){const r=document.createRange();r.selectNodeContents(t.closest(".card").querySelector(".copy"));const s=getSelection();s.removeAllRanges();s.addRange(r);t.textContent="Texto seleccionado: Ctrl+C"}
+    setTimeout(()=>t.textContent="Copiar texto",2200)}
+});
+all();
+fetch("estado.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{const p=j.publicadas||[];D.forEach(x=>{done[x.d]=p.includes(key(x.d))});all()}).catch(()=>{});
+}
+</script>
+</body>
+</html>

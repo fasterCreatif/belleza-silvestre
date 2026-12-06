@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Manual Belleza Silvestre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF8F0,#0c1f16);--ink:light-dark(#0B4D2C,#F6EEE3);--soft:light-dark(#3d5a49,#b9c9bd);
+--line:light-dark(#e8dccd,#24402f);--panel:light-dark(#ffffff,#132a1f);
+--fu:#DA0B6F;--vs:#0B4D2C;--vh:#7AA61A;--am:#F2B705;--cr:#FFF8F0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);font-size:17px;margin-top:12px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{border-color:var(--fu);color:var(--fu);outline:none}
+.hero{display:grid;grid-template-columns:1.25fr 1fr 1fr}
+.hero>div{display:grid;place-items:center;padding:clamp(24px,4vw,56px);min-height:360px}
+.hero .c1{background:var(--cr)}.hero .c2{background:var(--fu)}.hero .c3{background:var(--vs)}
+.hero .c1 img{width:min(250px,70%)}.hero .c2 img{width:min(200px,62%)}.hero .c3 img{width:min(170px,55%)}
+.sec{border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card .pic{display:grid;place-items:center;height:220px;padding:24px}
+.card .pic img{max-height:100%;width:auto;object-fit:contain}
+.card .tx{padding:14px 16px 16px}
+.card .tx b{display:block;font-size:16px}
+.card .tx span{font-size:14px;color:var(--soft)}
+.on-cr{background:var(--cr)}.on-fu{background:var(--fu)}.on-vs{background:var(--vs)}.on-wh{background:#fff}
+.voice{width:100%;border-collapse:collapse;font-size:15px}
+.voice th,.voice td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.voice th{font-size:14px;color:var(--soft);font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff}
+.tag.si{background:var(--vh)}.tag.no{background:var(--fu)}
+.traits{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+.traits span{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600}
+.space{position:relative;background:var(--cr);border-radius:14px;display:grid;place-items:center;padding:40px;min-height:340px}
+.space .box{position:relative;padding:44px;border:2px dashed #DA0B6F}
+.space .box img{width:150px}
+.space .m{position:absolute;font-size:13px;font-weight:700;color:#DA0B6F;background:var(--cr);padding:0 6px}
+.space .m.t{top:-11px;left:50%;transform:translateX(-50%)}.space .m.l{left:-14px;top:50%;transform:translateY(-50%) rotate(-90deg)}
+.space .inner{position:absolute;inset:44px;border:1px solid #0B4D2C33}
+.rules{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rules b{display:block}
+.bad .pic{position:relative;background:var(--cr)}
+.bad .x{position:absolute;top:10px;right:10px;width:30px;height:30px}
+.stretch{transform:scaleX(1.55)}.rot{transform:rotate(-18deg)}.hue{filter:hue-rotate(120deg) saturate(1.3)}
+.shadow{filter:drop-shadow(6px 6px 0 #F2B705) drop-shadow(-2px -2px 0 #000)}
+.busy{background:repeating-linear-gradient(45deg,#7AA61A 0 14px,#F2B705 14px 28px,#DA0B6F 28px 42px)!important}
+.low{background:#e88ab3!important}.low img{opacity:.9}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
+.sw .chip{height:150px;border-radius:14px 14px 0 0;border:1px solid var(--line);border-bottom:0}
+.sw .info{background:var(--panel);border:1px solid var(--line);border-radius:0 0 14px 14px;padding:12px 14px;font-size:14px}
+.sw .info b{display:block;font-size:16px;font-family:"Playfair Display",Georgia,serif}
+.sw .info code{font-weight:700;font-size:15px;font-family:Montserrat,sans-serif}
+.sw .info small{display:block;color:var(--soft);font-size:13px;margin-top:4px;white-space:nowrap}
+.copy{margin-top:10px;font:600 13px Montserrat,sans-serif;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:36px}
+.copy:hover,.copy:focus-visible{border-color:var(--fu);color:var(--fu);outline:none}
+.mix{display:flex;height:56px;border-radius:12px;overflow:hidden;margin-top:26px;border:1px solid var(--line)}
+.mix div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;white-space:nowrap}
+.mixleg{font-size:14px;color:var(--soft);margin-top:8px}
+.spec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.spec .big{font-size:clamp(40px,6vw,64px);line-height:1;margin:8px 0 10px}
+.spec .pf{font-family:"Playfair Display",Georgia,serif;font-weight:800}
+.spec .mo{font-family:Montserrat,sans-serif;font-weight:600}
+.spec .meta{font-size:14px;color:var(--soft)}
+.demo{margin-top:22px;background:var(--cr);color:#0B4D2C;border-radius:14px;padding:28px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.demo img{width:110px}
+.demo .t{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.05}
+.demo .t em{font-style:normal;color:#DA0B6F}
+.demo .s{font-weight:500;margin-top:8px}
+.demo .p{display:inline-block;margin-top:12px;background:#DA0B6F;color:#fff;font-weight:700;padding:8px 16px;border-radius:999px}
+.ig{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.ig .top{display:flex;gap:18px;align-items:center}
+.ig .top img{width:96px;height:96px;border-radius:50%;border:3px solid #DA0B6F;padding:3px;background:#fff}
+.ig .name{font-weight:700}
+.ig .bio{font-size:15px;white-space:pre-line;margin-top:6px}
+.hl{display:flex;gap:14px;overflow-x:auto;padding:18px 2px 4px;scroll-snap-type:x mandatory}
+.hl figure{margin:0;flex:none;text-align:center;scroll-snap-align:start}
+.hl img{width:68px;height:68px;border-radius:50%;border:2px solid var(--line);padding:3px;background:var(--panel)}
+.hl figcaption{font-size:13px;margin-top:4px}
+.check{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.check label{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;min-height:44px}
+.check input{width:20px;height:20px;accent-color:#DA0B6F;flex:none;margin-top:2px}
+footer{background:var(--vs);color:#F6EEE3;font-size:14px}
+footer .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+footer img{width:46px}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.hero{grid-template-columns:1fr 1fr}.hero .c1{grid-column:1/-1}.hero>div{min-height:240px}.two{grid-template-columns:1fr}.check{grid-template-columns:1fr}}
+@media(max-width:600px){.grid3{grid-template-columns:1fr 1fr;gap:12px}.card .pic{height:160px;padding:16px}.sw{grid-template-columns:1fr 1fr}.demo{grid-template-columns:1fr}.demo img{width:80px}.voice{font-size:14px}}
+@media(max-width:420px){.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <h1>Manual de marca Belleza Silvestre</h1>
+    <p class="lead">Cosmética capilar natural hecha en Tumaco. Esta guía reúne el logo, los colores, las letras y las reglas para que cada publicación, etiqueta o pieza se reconozca como una sola marca.</p>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#marca">La marca</a><a href="#logo">Logo</a><a href="#espacio">Espacio y tamaño</a><a href="#errores">Usos incorrectos</a><a href="#colores">Colores</a><a href="#letras">Tipografía</a><a href="#instagram">Instagram</a><a href="#revisar">Antes de publicar</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-label="El logo en los tres fondos de la marca">
+  <div class="c1"><img src="img/logo-vertical.png" alt="Logo Belleza Silvestre a color"></div>
+  <div class="c2"><img src="img/logo-blanco.png" alt="Logo en blanco sobre fucsia"></div>
+  <div class="c3"><img src="img/icono-blanco.png" alt="Ícono B con colibrí en blanco sobre verde"></div>
+</section>
+
+<section class="band" id="marca">
+  <div class="wrap two">
+    <div>
+      <h2>Una marca natural, cercana y del Pacífico</h2>
+      <p>Belleza Silvestre cuida el cabello con fórmulas de ingredientes naturales como el chontaduro y el romero. El colibrí representa la naturaleza, las flores y el movimiento; la B lo abraza como la marca abraza a cada clienta.</p>
+      <div class="traits"><span>Natural</span><span>Cercana</span><span>Alegre</span><span>Confiable</span><span>Orgullosa de Tumaco</span></div>
+      <p>Lo que más convence en redes son <b>cabellos y clientas reales</b>. Las ilustraciones y los gráficos acompañan, pero no reemplazan los resultados verdaderos.</p>
+    </div>
+    <div>
+      <h3>Así hablamos</h3>
+      <div style="overflow-x:auto">
+      <table class="voice">
+        <thead><tr><th></th><th>Decimos</th><th>Evitamos</th></tr></thead>
+        <tbody>
+          <tr><td><b>Trato</b></td><td>Tú, cálido: «Tu cabello merece cariño»</td><td>Usted distante o frases de vendedor</td></tr>
+          <tr><td><b>Promesas</b></td><td>«Ayuda a hidratar y dar brillo»</td><td>«Cura la caída en 3 días», resultados garantizados</td></tr>
+          <tr><td><b>Claridad</b></td><td>Precio, tamaño y cómo pedir siempre a la vista</td><td>«Escríbenos para precio» sin más datos</td></tr>
+          <tr><td><b>Emojis</b></td><td>Pocos y de naturaleza: 🌿 🌺 ✨</td><td>Filas de emojis o mayúsculas sostenidas</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="logo">
+  <div class="wrap">
+    <h2>Seis versiones del logo, cada una con su lugar</h2>
+    <p>El fucsia del colibrí y el de la pincelada ya es el mismo: <b>#DA0B6F</b>. No se modifican las letras del logo; son parte de la imagen.</p>
+    <div class="grid3" id="versions"></div>
+  </div>
+</section>
+
+<section class="band sec" id="espacio">
+  <div class="wrap two">
+    <div class="space">
+      <div class="box">
+        <span class="m t">aire = ¼ del ancho</span><span class="m l">aire</span>
+        <img src="img/icono.png" alt="Ícono con su área de protección">
+      </div>
+    </div>
+    <div>
+      <h2>Déjalo respirar y que siempre se lea</h2>
+      <p>Alrededor del logo no va texto, fotos recortadas ni otros elementos en un espacio igual a una cuarta parte de su ancho.</p>
+      <ul class="rules">
+        <li><b>Logo completo: mínimo 120 px de ancho</b><span>En impresión, 3 cm. Por debajo, usa solo el ícono.</span></li>
+        <li><b>Ícono: mínimo 48 px</b><span>En impresión, 1,2 cm. Ideal para sellos, marca de agua y foto de perfil.</span></li>
+        <li><b>Sobre fotos, la versión blanca</b><span>Siempre en una zona tranquila de la imagen, como una esquina.</span></li>
+        <li><b>Impresión grande</b><span>Para pendones o etiquetas, pedir el logo vectorizado, no el PNG.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="errores">
+  <div class="wrap">
+    <h2>Seis errores que dañan la marca</h2>
+    <p>Si una pieza tiene alguno de estos, se corrige antes de publicar.</p>
+    <div class="grid3" id="bad"></div>
+  </div>
+</section>
+
+<section class="band sec" id="colores">
+  <div class="wrap">
+    <h2>Cinco colores, con el fucsia como protagonista</h2>
+    <p>Fondos claros en crema o blanco, textos en verde selva y el fucsia para lo que más importa: precios, botones, nombres de producto. El verde hoja y el amarillo solo como detalle.</p>
+    <div class="sw" id="sw"></div>
+    <div class="mix" id="mix" aria-label="Proporción de uso de los colores"></div>
+    <p class="mixleg">Proporción aproximada en una publicación. Los valores CMYK son una guía: confírmalos con la imprenta con una prueba de color.</p>
+  </div>
+</section>
+
+<section class="band sec" id="letras">
+  <div class="wrap">
+    <h2>Dos tipografías, nada más</h2>
+    <div class="two" style="margin-top:18px">
+      <div class="spec"><div class="meta">Títulos · Google Fonts, gratis</div><div class="big pf">Playfair Display</div><p class="pf" style="font-size:22px">Rutina completa para rizos definidos</p><div class="meta">ExtraBold o Bold. Frases cortas, máximo 2 líneas.</div></div>
+      <div class="spec"><div class="meta">Textos y precios · Google Fonts, gratis</div><div class="big mo">Montserrat</div><p class="mo" style="font-weight:500">Shampoo de chontaduro 400 ml · $35.000 · Envíos a toda Colombia</p><div class="meta">Medium para textos, SemiBold o Bold para precios y datos.</div></div>
+    </div>
+    <div class="demo" aria-label="Ejemplo de combinación">
+      <img src="img/icono.png" alt="">
+      <div><div class="t">Tus rizos, <em>definidos</em> y con brillo natural</div><div class="s">Rutina con chontaduro y romero para cabello rizado.</div><span class="p">Pide por WhatsApp</span></div>
+    </div>
+    <p class="mixleg">Ejemplo de combinación; el precio y el tamaño de arriba son de muestra. La letra manuscrita de «Silvestre» vive solo dentro del logo.</p>
+  </div>
+</section>
+
+<section class="band sec" id="instagram">
+  <div class="wrap two">
+    <div class="ig">
+      <div class="top"><img src="img/perfil.png" alt="Foto de perfil con el ícono sobre crema"><div><div class="name">Belleza Silvestre | Cuidado Capilar</div><div style="font-size:14px;color:var(--soft)">@bellezasilvestretumaco</div></div></div>
+      <div class="bio">🌿 Cuidado capilar natural hecho en Tumaco
+🥥 Chontaduro · Romero · Coco
+💆🏽‍♀️ Tu rutina según tu tipo de cabello
+📦 Envíos a toda Colombia 👇</div>
+      <div class="hl" id="hl"></div>
+    </div>
+    <div>
+      <h2>El perfil se ve como una sola marca</h2>
+      <p>Foto de perfil con el ícono sobre crema, destacadas con íconos de línea fucsia y una bio que dice qué es, de dónde es y cómo pedir.</p>
+      <ul class="rules">
+        <li><b>Fotos con luz natural</b><span>Cabellos reales, fondos claros, hojas y flores verdaderas cerca del producto.</span></li>
+        <li><b>Poco texto en la imagen</b><span>Entre 7 y 10 palabras grandes; el resto va en la descripción.</span></li>
+        <li><b>Logo en una esquina</b><span>Ícono o logo blanco pequeño, siempre en la misma esquina.</span></li>
+        <li><b>Sin personajes ajenos</b><span>Nada de personajes de películas o marcas: tienen derechos de autor.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="revisar">
+  <div class="wrap">
+    <h2>Revisa esto antes de publicar</h2>
+    <ul class="check" id="check"></ul>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap"><img src="img/icono-blanco.png" alt=""><div>Manual de marca Belleza Silvestre · versión 1 · diciembre de 2026</div></div>
+</footer>
+
+<script>
+{
+const V=[["logo-vertical.png","on-cr","Logo principal","Publicaciones, etiquetas y documentos"],
+["logo-horizontal.png","on-wh","Horizontal","Banners, encabezados y firmas"],
+["icono.png","on-wh","Ícono a color","Sellos, stickers y foto de perfil"],
+["logo-blanco.png","on-fu","Blanco","Sobre fucsia, verde o fotos"],
+["logo-verde.png","on-wh","Una tinta verde","Impresión a un color, sellos"],
+["icono-blanco.png","on-vs","Ícono blanco","Marca de agua sobre fotos"]];
+document.getElementById('versions').innerHTML=V.map(v=>`<div class="card"><div class="pic ${v[1]}"><img src="img/${v[0]}" alt="${v[2]}"></div><div class="tx"><b>${v[2]}</b><span>${v[3]}</span></div></div>`).join('');
+const X='<svg class="x" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#DA0B6F"/><path d="M10 10l10 10M20 10L10 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
+const B=[["stretch","","No estirar ni aplastar","Cambia la forma de la B y del colibrí"],
+["rot","","No girar","El logo siempre va derecho"],
+["hue","","No cambiar los colores","Solo fucsia, verdes, blanco o una tinta"],
+["shadow","","No agregar sombras ni bordes","El logo va limpio, sin efectos"],
+["","busy","No ponerlo sobre fondos cargados","Se pierde; usa un fondo liso o la versión blanca"],
+["","low","No usarlo con poco contraste","Fucsia sobre rosado no se lee"]];
+document.getElementById('bad').innerHTML=B.map(b=>`<div class="card bad"><div class="pic ${b[1]}">${X}<img class="${b[0]}" src="img/logo-vertical.png" alt="Ejemplo incorrecto: ${b[2]}" style="max-height:150px"></div><div class="tx"><b>${b[2]}</b><span>${b[3]}</span></div></div>`).join('');
+const C=[["Fucsia Silvestre","#DA0B6F","218, 11, 111","0 · 95 · 49 · 15","Precios, botones, nombres"],
+["Verde selva","#0B4D2C","11, 77, 44","86 · 0 · 43 · 70","Títulos y textos"],
+["Verde hoja","#7AA61A","122, 166, 26","27 · 0 · 84 · 35","Hojas y detalles"],
+["Amarillo polen","#F2B705","242, 183, 5","0 · 24 · 98 · 5","Ofertas, acentos pequeños"],
+["Crema","#FFF8F0","255, 248, 240","0 · 3 · 6 · 0","Fondos"]];
+document.getElementById('sw').innerHTML=C.map(c=>`<div><div class="chip" style="background:${c[1]}"></div><div class="info"><b>${c[0]}</b><code>${c[1]}</code><small>RGB ${c[2]}</small><small>CMYK ${c[3]}</small><small>${c[4]}</small><button class="copy" data-hex="${c[1]}" type="button">Copiar ${c[1]}</button></div></div>`).join('');
+const M=[["Crema",50,"#FFF8F0","#0B4D2C"],["Verde selva",20,"#0B4D2C","#fff"],["Fucsia",20,"#DA0B6F","#fff"],["Hoja",7,"#7AA61A","#fff"],["",3,"#F2B705","#0B4D2C"]];
+document.getElementById('mix').innerHTML=M.map(m=>`<div style="flex:${m[1]};background:${m[2]};color:${m[3]}">${m[1]>=7?m[0]+' '+m[1]+'%':''}</div>`).join('');
+document.getElementById('sw').addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const h=b.dataset.hex;
+ const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent='Copiar '+h},1600)};
+ try{navigator.clipboard.writeText(h).then(()=>done('Copiado ✓'),()=>done(h))}catch(err){done(h)}});
+const H=[["productos","Productos"],["kits","Kits"],["rutinas","Rutinas"],["resultados","Resultados"],["clientes","Clientes"],["pedidos","Cómo pedir"],["envios","Envíos"]];
+document.getElementById('hl').innerHTML=H.map(h=>`<figure><img src="img/dest-${h[0]}.png" alt=""><figcaption>${h[1]}</figcaption></figure>`).join('');
+const K=["El logo es una de las 6 versiones, sin estirar ni cambiar colores","Solo usé colores de la paleta","Máximo 2 tipografías: Playfair Display y Montserrat","El texto de la imagen tiene 10 palabras o menos y se lee en el celular","Se ve el precio o cómo pedir (WhatsApp)","La foto es real o muestra producto real, sin personajes ajenos","El logo tiene aire alrededor y está en la esquina de siempre","Revisé la ortografía y los precios"];
+document.getElementById('check').innerHTML=K.map((k,i)=>`<li><label for="k${i}"><input type="checkbox" id="k${i}"><span>${k}</span></label></li>`).join('');
+}
+</script>
+</body>
+</html>
